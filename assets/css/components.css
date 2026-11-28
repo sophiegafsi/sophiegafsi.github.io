@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Components — icons, buttons, monogram, language switch, recruiter link,
+   social links, status dot
+   ========================================================================== */
+
+/* --- Icons ------------------------------------------------------------------ */
+.icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* --- Buttons ---------------------------------------------------------------- */
+.btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 3.25rem;
+    padding: 0 var(--space-md);
+    border: var(--hairline) solid transparent;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        color var(--duration-base) var(--ease-out-quart),
+        background-color var(--duration-base) var(--ease-out-quart),
+        border-color var(--duration-base) var(--ease-out-quart),
+        transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.btn .icon {
+    transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+@media (max-width: 29.9375em) {
+    /* ≤ 479px: long labels (e.g. FR "Télécharger mon CV · Bientôt disponible") wrap instead of being clipped */
+    .btn {
+        flex-wrap: wrap;
+        row-gap: 0.2rem;
+        padding-block: 0.65rem;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .btn.is-disabled .btn__meta {   /* only the long "Available soon" state needs its own line */
+        flex-basis: 100%;
+        padding-left: 0;
+        border-left: 0;
+    }
+}
+
+.btn:active:not(.is-disabled) {
+    transform: scale(0.98);
+}
+
+/* Primary — burgundy surface, ivory text (9.42:1) */
+.btn--primary {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: var(--ivory);
+}
+
+/* A champagne hairline sweeps across on hover */
+.btn--primary::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+    transform: translateX(-100%);
+    transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+    .btn--primary:hover {
+        background: var(--burgundy-bright);
+        border-color: var(--burgundy-bright);
+    }
+
+    .btn--primary:hover::after {
+        transform: translateX(0);
+    }
+
+    .btn--primary:hover .icon--arrow-down {
+        transform: translateY(3px);
+    }
+
+    .btn--primary:hover .icon--arrow-right {
+        transform: translateX(4px);
+    }
+}
+
+/* Ghost — champagne hairline outline */
+.btn--ghost {
+    border-color: var(--color-line-strong);
+    color: var(--ivory);
+}
+
+@media (hover: hover) {
+    .btn--ghost:not(.is-disabled):hover {
+        border-color: var(--champagne);
+        background: var(--champagne-wash);
+    }
+
+    .btn--ghost:hover .icon--download {
+        transform: translateY(3px);
+    }
+
+    .btn--ghost:hover .icon--arrow-right {
+        transform: translateX(4px);
+    }
+}
+
+.btn__meta {
+    padding-left: var(--space-xs);
+    border-left: var(--hairline) solid var(--color-line-strong);
+    color: var(--champagne);
+    letter-spacing: 0.12em;
+}
+
+.btn.is-disabled {
+    cursor: default;
+    border-style: dashed;
+    color: var(--color-text-muted);
+}
+
+/* --- Monogram --------------------------------------------------------------- */
+.monogram {
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: visible;
+}
+
+.monogram__ring {
+    fill: none;
+    stroke: var(--champagne);
+    stroke-width: 1;
+    opacity: 0.7;
+}
+
+.monogram__orbit {
+    transform-box: view-box;
+    transform-origin: 24px 24px;
+    transition: transform 900ms var(--ease-out-expo);
+}
+
+.monogram__dot {
+    fill: var(--champagne);
+}
+
+.monogram__s,
+.monogram__g {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.monogram__s {
+    fill: var(--ivory);
+}
+
+.monogram__g {
+    fill: var(--champagne);
+}
+
+.monogram__rule {
+    stroke: var(--champagne);
+    stroke-width: 0.75;
+    opacity: 0.5;
+}
+
+/* Intro: the ring is drawn once */
+.js .monogram__ring {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.js.is-ready .monogram__ring {
+    animation: draw-stroke 1400ms var(--ease-in-out) 200ms forwards;
+}
+
+.js.no-intro .monogram__ring {
+    stroke-dashoffset: 0;
+    animation: none;
+}
+
+@keyframes draw-stroke {
+    to { stroke-dashoffset: 0; }
+}
+
+/* --- Language switch ---------------------------------------------------------- */
+.lang-switch {
+    display: flex;
+    align-items: center;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+}
+
+.lang-switch li + li {
+    border-left: var(--hairline) solid var(--color-line-strong);
+}
+
+.lang-switch__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2xs);
+    color: var(--color-text-subtle);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.lang-switch__link[aria-current="true"] {
+    color: var(--ivory);
+}
+
+.lang-switch__link[aria-current="true"] > span:first-child {
+    border-bottom: var(--hairline) solid var(--champagne);
+    padding-bottom: 2px;
+}
+
+@media (hover: hover) {
+    .lang-switch__link:hover {
+        color: var(--champagne);
+    }
+}
+
+/* --- Recruiter Mode link ------------------------------------------------------ */
+.recruiter-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: 2.75rem;
+    padding: 0 var(--space-sm) 0 var(--space-2xs);
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        border-color var(--duration-base) var(--ease-out-quart),
+        background-color var(--duration-base) var(--ease-out-quart);
+}
+
+.recruiter-link__badge {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: var(--ivory);
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+@media (hover: hover) {
+    .recruiter-link:hover {
+        border-color: var(--champagne);
+        background: var(--champagne-wash);
+    }
+}
+
+.recruiter-link[aria-current="page"] {
+    border-color: var(--champagne);
+}
+
+.recruiter-link--large {
+    min-height: 3.25rem;
+    padding-right: var(--space-md);
+}
+
+.recruiter-link--large .recruiter-link__badge {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+/* --- Social links ------------------------------------------------------------- */
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-md);
+}
+
+.social__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: 2.75rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.social__label {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size var(--duration-base) var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+    .social__link:hover {
+        color: var(--ivory);
+    }
+
+    .social__link:hover .social__label {
+        background-size: 100% 1px;
+    }
+}
+
+/* --- Status dot (availability) — static by design ------------------------------ */
+.status-dot {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: var(--space-2xs);
+    border-radius: 50%;
+    background: var(--champagne);
+    box-shadow: 0 0 0 4px rgb(182 161 139 / 0.16);
+    vertical-align: 0.1em;
+}
+
+/* --- Tags & pending slots (shared by Recruiter Mode, Selected Work, case studies) --- */
+/* Explicit "missing information" slot — never mistaken for real content */
+.pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.2rem 0.65rem;
+    border: var(--hairline) dashed var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.pending::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border: var(--hairline) solid var(--champagne);
+    border-radius: 50%;
+}
+
+/* Tags */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.75rem;
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    color: var(--ivory);
+}
+
+.tags--quiet .tag {
+    border-color: var(--color-line);
+    color: var(--color-text-muted);
+}
+
+.tags--outline .tag {
+    border-style: dashed;
+    color: var(--champagne);
+}
+
+.tags--small .tag {
+    padding: 0.2rem 0.6rem;
+    font-size: var(--text-2xs);
+}
+

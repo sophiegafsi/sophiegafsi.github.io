@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#039;self&#039;; script-src &#039;self&#039; &#039;sha256-N81e8NH/Karb2tE8Z/QwBCa0QzJ8kqt7FryKDW7Epe8=&#039;; style-src &#039;self&#039;; img-src &#039;self&#039; data:; font-src &#039;self&#039;; connect-src &#039;self&#039;; media-src &#039;self&#039;; form-action &#039;self&#039;; base-uri &#039;self&#039;; object-src &#039;none&#039;; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enterprise Workforce Management Application — Case Study · Soufia Gafsi</title>
+    <meta name="description" content="A complete mobile application designed and developed on my own for a company, to digitalise and centralise its internal management: HR and employees, roles and permissions, planning, QR-code time tracking, worksites and projects, vehicles and messaging.">
+    <link rel="canonical" href="https://sophiegafsi.github.io/en/work/enterprise-workforce-management/">
+    <link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/work/enterprise-workforce-management/">
+    <link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/work/enterprise-workforce-management/">
+    <link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/">
+    <meta name="theme-color" content="#101014">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="/assets/img/favicon.svg?v=1795525161" type="image/svg+xml">
+
+    <link rel="preload" href="/assets/fonts/playfair-display-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/playfair-display-italic-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/tokens.css?v=1795609181">
+    <link rel="stylesheet" href="/assets/css/base.css?v=1795703928">
+    <link rel="stylesheet" href="/assets/css/layout.css?v=1795627529">
+    <link rel="stylesheet" href="/assets/css/components.css?v=1795704978">
+    <link rel="stylesheet" href="/assets/css/header.css?v=1795699281">
+    <link rel="stylesheet" href="/assets/css/hero.css?v=1795703928">
+    <link rel="stylesheet" href="/assets/css/sections.css?v=1795699353">
+    <link rel="stylesheet" href="/assets/css/work.css?v=1795699858">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1795606342">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Soufia Gafsi — Portfolio">
+    <meta property="og:title" content="Enterprise Workforce Management Application — Case Study · Soufia Gafsi">
+    <meta property="og:description" content="A complete mobile application designed and developed on my own for a company, to digitalise and centralise its internal management: HR and employees, roles and permissions, planning, QR-code time tracking, worksites and projects, vehicles and messaging.">
+    <meta property="og:url" content="https://sophiegafsi.github.io/en/work/enterprise-workforce-management/">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="profile:first_name" content="Soufia">
+    <meta property="profile:last_name" content="Gafsi">
+    <meta property="og:image" content="https://sophiegafsi.github.io/assets/img/og/og-en.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Soufia Gafsi, final-year Software Engineering student — I don’t just build software. I build possibilities.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://sophiegafsi.github.io/assets/img/og/og-en.jpg">
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            try {
+                if (window.sessionStorage.getItem('sg:intro-seen')) {
+                    root.classList.add('no-intro', 'is-ready');
+                }
+            } catch (error) {}
+            window.setTimeout(function () { root.classList.add('is-ready'); }, 2500);
+        })();
+    </script>
+    <script type="module" src="/assets/js/main.js?v=1795699497"></script>
+</head>
+<body class="page page--case-study">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-header>
+    <div class="site-header__inner container" data-intro="0">
+        <a class="brand" href="/en/" aria-label="Soufia Gafsi Software Engineering — back to the homepage">
+            <svg class="monogram" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+    <circle class="monogram__ring" cx="24" cy="24" r="22.5" pathLength="1"/>
+    <g class="monogram__orbit">
+        <circle class="monogram__dot" cx="24" cy="1.5" r="1.6"/>
+    </g>
+    <text class="monogram__s" x="13.2" y="31">S</text>
+    <text class="monogram__g" x="23.4" y="31">G</text>
+    <line class="monogram__rule" x1="14" y1="36" x2="34" y2="36"/>
+</svg>
+            <span class="brand__text" aria-hidden="true">
+                <span class="brand__name">Soufia Gafsi</span>
+                <span class="brand__role">Software Engineering</span>
+            </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul class="site-nav__list">
+                <li>
+                    <a class="site-nav__link" href="/en/#about">
+                        <span class="site-nav__num" aria-hidden="true">02</span>
+                        <span class="site-nav__label">About</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="site-nav__link" href="/en/#skills">
+                        <span class="site-nav__num" aria-hidden="true">03</span>
+                        <span class="site-nav__label">Skills</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="site-nav__link is-active" href="/en/#work">
+                        <span class="site-nav__num" aria-hidden="true">04</span>
+                        <span class="site-nav__label">Work</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="site-nav__link" href="/en/#journey">
+                        <span class="site-nav__num" aria-hidden="true">05</span>
+                        <span class="site-nav__label">Journey</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="site-nav__link" href="/en/#contact">
+                        <span class="site-nav__num" aria-hidden="true">09</span>
+                        <span class="site-nav__label">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="site-header__actions">
+            <a class="recruiter-link" href="/en/recruiter/">
+                <span class="recruiter-link__badge" aria-hidden="true">60s</span>
+                <span class="recruiter-link__label" aria-hidden="true">Recruiter Mode</span>
+                <span class="visually-hidden">60-Second Recruiter Mode</span>
+            </a>
+            <ul class="lang-switch" aria-label="Choose a language">
+    <li>
+        <a class="lang-switch__link" href="/en/work/enterprise-workforce-management/" hreflang="en" lang="en" data-lang-link="en" aria-current="true">
+            <span aria-hidden="true">EN</span>
+            <span class="visually-hidden">English</span>
+        </a>
+    </li>
+    <li>
+        <a class="lang-switch__link" href="/fr/work/enterprise-workforce-management/" hreflang="fr" lang="fr" data-lang-link="fr">
+            <span aria-hidden="true">FR</span>
+            <span class="visually-hidden">Français</span>
+        </a>
+    </li>
+</ul>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+                <span class="menu-toggle__label">Menu</span>
+                <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<dialog class="menu" id="site-menu" aria-label="Site menu" data-menu>
+    <div class="menu__inner container">
+        <div class="menu__top">
+            <span class="menu__brand" aria-hidden="true"><svg class="monogram" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+    <circle class="monogram__ring" cx="24" cy="24" r="22.5" pathLength="1"/>
+    <g class="monogram__orbit">
+        <circle class="monogram__dot" cx="24" cy="1.5" r="1.6"/>
+    </g>
+    <text class="monogram__s" x="13.2" y="31">S</text>
+    <text class="monogram__g" x="23.4" y="31">G</text>
+    <line class="monogram__rule" x1="14" y1="36" x2="34" y2="36"/>
+</svg>
+</span>
+            <button class="menu__close" type="button" data-menu-close>
+                <span class="menu__close-label">Close menu</span>
+                <svg class="icon icon--close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+
+        <nav class="menu__nav" aria-label="Main navigation">
+            <ol class="menu__list">
+                <li class="menu__item">
+                    <a class="menu__link" href="/en/#about">
+                        <span class="menu__num" aria-hidden="true">02</span>
+                        <span class="menu__label">About</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/en/#skills">
+                        <span class="menu__num" aria-hidden="true">03</span>
+                        <span class="menu__label">Skills</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link is-active" href="/en/#work">
+                        <span class="menu__num" aria-hidden="true">04</span>
+                        <span class="menu__label">Work</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/en/#journey">
+                        <span class="menu__num" aria-hidden="true">05</span>
+                        <span class="menu__label">Journey</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/en/#mindset">
+                        <span class="menu__num" aria-hidden="true">06</span>
+                        <span class="menu__label">Mindset</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/en/#beyond">
+                        <span class="menu__num" aria-hidden="true">07</span>
+                        <span class="menu__label">Beyond the Code</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/en/#international">
+                        <span class="menu__num" aria-hidden="true">08</span>
+                        <span class="menu__label">Europe 2027</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/en/#contact">
+                        <span class="menu__num" aria-hidden="true">09</span>
+                        <span class="menu__label">Contact</span>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+
+        <div class="menu__footer">
+            <a class="recruiter-link recruiter-link--large" href="/en/recruiter/">
+                <span class="recruiter-link__badge" aria-hidden="true">60s</span>
+                <span class="recruiter-link__label">60-Second Recruiter Mode</span>
+            </a>
+            <ul class="lang-switch" aria-label="Choose a language">
+    <li>
+        <a class="lang-switch__link" href="/en/work/enterprise-workforce-management/" hreflang="en" lang="en" data-lang-link="en" aria-current="true">
+            <span aria-hidden="true">EN</span>
+            <span class="visually-hidden">English</span>
+        </a>
+    </li>
+    <li>
+        <a class="lang-switch__link" href="/fr/work/enterprise-workforce-management/" hreflang="fr" lang="fr" data-lang-link="fr">
+            <span aria-hidden="true">FR</span>
+            <span class="visually-hidden">Français</span>
+        </a>
+    </li>
+</ul>
+            <ul class="social" aria-label="Professional profiles">
+    <li>
+        <a class="social__link" href="https://github.com/sophiegafsi" target="_blank" rel="me noopener">
+            <svg class="icon icon--github" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <span class="social__label">GitHub</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+    </li>
+    <li>
+        <a class="social__link" href="https://linkedin.com/in/gafsi-soufia" target="_blank" rel="me noopener">
+            <svg class="icon icon--linkedin" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            <span class="social__label">LinkedIn</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+    </li>
+</ul>
+        </div>
+    </div>
+</dialog>
+    <main id="main" class="main" tabindex="-1">
+        <article class="cs" aria-labelledby="cs-title">
+    <!-- Hero ------------------------------------------------------------- -->
+    <header class="cs-hero">
+        <div class="cs-hero__backdrop" aria-hidden="true"><span class="cs-hero__glow"></span></div>
+        <div class="cs-hero__inner container">
+            <div class="cs-hero__content">
+                <a class="cs-back" href="/en/#work" data-intro="1">
+                    <svg class="icon icon--arrow-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+                    <span>All projects</span>
+                </a>
+                <p class="cs-hero__kicker" data-intro="1">
+                    <span class="cs-hero__index">01</span>
+                    <span class="cs-hero__rule" aria-hidden="true"></span>
+                    <span>Case study</span>
+                </p>
+                <h1 class="cs-hero__title" id="cs-title" data-intro="2">Enterprise Workforce Management Application</h1>
+                <p class="cs-hero__tagline" data-intro="3">Internal management platform</p>
+                <p class="cs-hero__signature" lang="en" data-intro="4">Transforming business needs into digital solutions.</p>
+                <dl class="cs-facts" aria-label="Project details" data-intro="5">
+                    <div class="cs-facts__item">
+                        <dt>Type</dt>
+                        <dd>Client mission</dd>
+                    </div>
+                    <div class="cs-facts__item">
+                        <dt>Platform</dt>
+                        <dd>Android mobile application</dd>
+                    </div>
+                    <div class="cs-facts__item">
+                        <dt>Team</dt>
+                        <dd>Individual project</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <figure class="cs-hero__media" data-intro="4" data-depth>
+                <div class="device device--phone">
+    <span class="device__ghost" aria-hidden="true"></span>
+    <div class="device__body">
+        <div class="device__screen">
+            <div class="plate plate--phone" aria-hidden="true">
+                <span class="plate__grid"></span>
+                <span class="plate__bar">
+                    <span>Fig. 01</span>
+                    <span>Enterprise Workforce Management Application</span>
+                </span>
+                <span class="plate__orbit"></span>
+                <span class="plate__initials">EW</span>
+                <span class="plate__signature" lang="en">Transforming business needs into digital solutions.</span>
+            </div>
+        </div>
+        <span class="device__island" aria-hidden="true"></span>
+    </div>
+</div>
+                <figcaption class="work-item__caption">Illustration — not a screenshot</figcaption>
+            </figure>
+        </div>
+    </header>
+
+    <!-- Body: sticky table of contents + sections ------------------------ -->
+    <div class="cs-body container">
+        <nav class="cs-toc" aria-label="In this case study">
+            <div class="cs-toc__inner">
+                <p class="cs-toc__title" aria-hidden="true">In this case study</p>
+                <ol class="cs-toc__list">
+                    <li>
+                        <a class="cs-toc__link" href="#overview" data-nav-link="overview">
+                            <span class="cs-toc__num" aria-hidden="true">01</span>
+                            <span>Project Overview</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#challenge" data-nav-link="challenge">
+                            <span class="cs-toc__num" aria-hidden="true">02</span>
+                            <span>The Challenge</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#solution" data-nav-link="solution">
+                            <span class="cs-toc__num" aria-hidden="true">03</span>
+                            <span>The Solution</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#contribution" data-nav-link="contribution">
+                            <span class="cs-toc__num" aria-hidden="true">04</span>
+                            <span>My Contribution</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#architecture" data-nav-link="architecture">
+                            <span class="cs-toc__num" aria-hidden="true">05</span>
+                            <span>Technical Architecture</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#features" data-nav-link="features">
+                            <span class="cs-toc__num" aria-hidden="true">06</span>
+                            <span>Key Features</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#technologies" data-nav-link="technologies">
+                            <span class="cs-toc__num" aria-hidden="true">07</span>
+                            <span>Technologies</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#results" data-nav-link="results">
+                            <span class="cs-toc__num" aria-hidden="true">08</span>
+                            <span>Results &amp; Validation</span>
+                        </a>
+                    </li>
+                </ol>
+            </div>
+        </nav>
+
+        <div class="cs-content">
+            <section class="cs-section cs-section--overview" id="overview" aria-labelledby="overview-title" data-reveal>
+                <h2 class="cs-section__title" id="overview-title">
+                    <span class="cs-section__num" aria-hidden="true">01</span>
+                    <span>Project Overview</span>
+                </h2>
+
+                <p class="cs-lead">A complete mobile application designed and developed on my own for a company, to digitalise and centralise its internal management: HR and employees, roles and permissions, planning, QR-code time tracking, worksites and projects, vehicles and messaging.</p>
+                <p class="cs-context"><span class="cs-label">Context</span> Individual mission carried out for a company.</p>
+                <p class="cs-notice">Client mission — no internal or confidential data is published.</p>
+            </section>
+            <section class="cs-section cs-section--challenge" id="challenge" aria-labelledby="challenge-title" data-reveal>
+                <h2 class="cs-section__title" id="challenge-title">
+                    <span class="cs-section__num" aria-hidden="true">02</span>
+                    <span>The Challenge</span>
+                </h2>
+
+                <p class="cs-text">The company needed to digitalise its internal management and bring it together in a single tool.</p>
+            </section>
+            <section class="cs-section cs-section--solution" id="solution" aria-labelledby="solution-title" data-reveal>
+                <h2 class="cs-section__title" id="solution-title">
+                    <span class="cs-section__num" aria-hidden="true">03</span>
+                    <span>The Solution</span>
+                </h2>
+
+                <p class="cs-text">One Android application (Flutter, Dart) covering HR, employees, roles and permissions, planning, QR-code time tracking, worksites and projects with a Gantt chart, vehicles and messaging — delivered as an APK.</p>
+            </section>
+            <section class="cs-section cs-section--contribution" id="contribution" aria-labelledby="contribution-title" data-reveal>
+                <h2 class="cs-section__title" id="contribution-title">
+                    <span class="cs-section__num" aria-hidden="true">04</span>
+                    <span>My Contribution</span>
+                </h2>
+
+                <div class="cs-scope">
+                    <p class="cs-label">My scope</p>
+                    <p>Individual project: I designed and developed the entire application myself, with the assistance of Claude AI as an AI-assisted development tool.</p>
+                </div>
+                <ol class="cs-points">
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">01</span><span>Understood and translated the company’s business needs into features.</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">02</span><span>Designed and developed the complete application, on my own.</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">03</span><span>Used AI-assisted development (Claude AI) throughout the project.</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">04</span><span>Packaged and delivered the Android APK.</span></li>
+                </ol>
+            </section>
+            <section class="cs-section cs-section--architecture" id="architecture" aria-labelledby="architecture-title" data-reveal>
+                <h2 class="cs-section__title" id="architecture-title">
+                    <span class="cs-section__num" aria-hidden="true">05</span>
+                    <span>Technical Architecture</span>
+                </h2>
+
+                <ol class="cs-arch">
+                    <li class="cs-arch__layer">
+                        <div class="cs-arch__head">
+                            <p class="cs-arch__label">Mobile application</p>
+                        </div>
+                        <ul class="tags tags--small cs-arch__items">
+                            <li class="tag">Flutter</li>
+                            <li class="tag">Dart</li>
+                        </ul>
+                    </li>
+                    <li class="cs-arch__layer">
+                        <div class="cs-arch__head">
+                            <p class="cs-arch__label">Distribution</p>
+                        </div>
+                        <ul class="tags tags--small cs-arch__items">
+                            <li class="tag">Android APK</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+            <section class="cs-section cs-section--features" id="features" aria-labelledby="features-title" data-reveal>
+                <h2 class="cs-section__title" id="features-title">
+                    <span class="cs-section__num" aria-hidden="true">06</span>
+                    <span>Key Features</span>
+                </h2>
+
+                <ol class="cs-features">
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">01</span>
+                        <span class="cs-features__label">HR management</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">02</span>
+                        <span class="cs-features__label">Employee management</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">03</span>
+                        <span class="cs-features__label">Roles and permissions</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">04</span>
+                        <span class="cs-features__label">Planning and assignments</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">05</span>
+                        <span class="cs-features__label">QR-code time tracking</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">06</span>
+                        <span class="cs-features__label">Project and worksite management</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">07</span>
+                        <span class="cs-features__label">Gantt chart</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">08</span>
+                        <span class="cs-features__label">Vehicle management</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">09</span>
+                        <span class="cs-features__label">Messaging</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">10</span>
+                        <span class="cs-features__label">Android APK delivery</span>
+                    </li>
+                </ol>
+            </section>
+            <section class="cs-section cs-section--technologies" id="technologies" aria-labelledby="technologies-title" data-reveal>
+                <h2 class="cs-section__title" id="technologies-title">
+                    <span class="cs-section__num" aria-hidden="true">07</span>
+                    <span>Technologies</span>
+                </h2>
+
+                <ul class="tags cs-tech">
+                    <li class="tag">Flutter</li>
+                    <li class="tag">Dart</li>
+                </ul>
+            </section>
+            <section class="cs-section cs-section--results" id="results" aria-labelledby="results-title" data-reveal>
+                <h2 class="cs-section__title" id="results-title">
+                    <span class="cs-section__num" aria-hidden="true">08</span>
+                    <span>Results &amp; Validation</span>
+                </h2>
+
+                <div class="cs-results">
+                    <p class="cs-label">Validation</p>
+                    <ul class="cs-results__list">
+                        <li>Delivered as an Android APK.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Previous / next project ----------------------------------------- -->
+    <nav class="cs-pager container" aria-label="Selected Work">
+        <a class="cs-pager__link cs-pager__link--prev" href="/en/work/sahacare/">
+            <span class="cs-pager__label">
+                <svg class="icon icon--arrow-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+                <span>Previous project</span>
+                            </span>
+            <span class="cs-pager__title">SahaCare</span>
+            <span class="cs-pager__tagline">Digital Healthcare Application</span>
+        </a>
+        <a class="cs-pager__link cs-pager__link--next" href="/en/work/freelink/">
+            <span class="cs-pager__label">
+                                <span>Next project</span>
+                <svg class="icon icon--arrow-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </span>
+            <span class="cs-pager__title">FreeLink</span>
+            <span class="cs-pager__tagline">Smart Freelance Matching Platform</span>
+        </a>
+    </nav>
+</article>
+    </main>
+    <footer class="site-footer">
+    <div class="site-footer__glow" aria-hidden="true"></div>
+    <div class="container">
+        <div class="site-footer__top">
+            <div class="site-footer__identity">
+                <a class="site-footer__brand" href="/en/" aria-label="Soufia Gafsi Software Engineering — back to the homepage">
+                    <svg class="monogram" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+    <circle class="monogram__ring" cx="24" cy="24" r="22.5" pathLength="1"/>
+    <g class="monogram__orbit">
+        <circle class="monogram__dot" cx="24" cy="1.5" r="1.6"/>
+    </g>
+    <text class="monogram__s" x="13.2" y="31">S</text>
+    <text class="monogram__g" x="23.4" y="31">G</text>
+    <line class="monogram__rule" x1="14" y1="36" x2="34" y2="36"/>
+</svg>
+                    <span class="site-footer__name" aria-hidden="true">
+                        <span>Soufia Gafsi</span>
+                        <span class="site-footer__role">Software Engineering</span>
+                    </span>
+                </a>
+                <p class="site-footer__signature" lang="en">
+                    <span>I don’t just build software.</span>
+                    <span>I build <em>possibilities</em>.</span>
+                </p>
+                <a class="site-footer__cta" href="/en/#contact">
+                    <span>Let’s start a conversation</span>
+                    <svg class="icon icon--arrow-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                </a>
+            </div>
+
+            <nav class="site-footer__col" aria-label="Footer navigation">
+                <p class="site-footer__heading" aria-hidden="true">Explore</p>
+                <ul class="site-footer__links">
+                    <li><a href="/en/#about"><span class="site-footer__num" aria-hidden="true">02</span>About</a></li>
+                    <li><a href="/en/#skills"><span class="site-footer__num" aria-hidden="true">03</span>Skills</a></li>
+                    <li><a href="/en/#work"><span class="site-footer__num" aria-hidden="true">04</span>Work</a></li>
+                    <li><a href="/en/#journey"><span class="site-footer__num" aria-hidden="true">05</span>Journey</a></li>
+                    <li><a href="/en/#mindset"><span class="site-footer__num" aria-hidden="true">06</span>Mindset</a></li>
+                    <li><a href="/en/#beyond"><span class="site-footer__num" aria-hidden="true">07</span>Beyond the Code</a></li>
+                    <li><a href="/en/#international"><span class="site-footer__num" aria-hidden="true">08</span>Europe 2027</a></li>
+                    <li><a href="/en/#contact"><span class="site-footer__num" aria-hidden="true">09</span>Contact</a></li>
+                    <li><a href="/en/recruiter/"><span class="site-footer__num" aria-hidden="true">60s</span>60-Second Recruiter Mode</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-footer__col">
+                <p class="site-footer__heading">Connect</p>
+                <a class="site-footer__email" href="mailto:soufia.gafsi@esprit.tn">soufia.gafsi@esprit.tn</a>
+                <ul class="social" aria-label="Professional profiles">
+    <li>
+        <a class="social__link" href="https://github.com/sophiegafsi" target="_blank" rel="me noopener">
+            <svg class="icon icon--github" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <span class="social__label">GitHub</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+    </li>
+    <li>
+        <a class="social__link" href="https://linkedin.com/in/gafsi-soufia" target="_blank" rel="me noopener">
+            <svg class="icon icon--linkedin" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            <span class="social__label">LinkedIn</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+    </li>
+</ul>
+                <ul class="lang-switch" aria-label="Choose a language">
+    <li>
+        <a class="lang-switch__link" href="/en/work/enterprise-workforce-management/" hreflang="en" lang="en" data-lang-link="en" aria-current="true">
+            <span aria-hidden="true">EN</span>
+            <span class="visually-hidden">English</span>
+        </a>
+    </li>
+    <li>
+        <a class="lang-switch__link" href="/fr/work/enterprise-workforce-management/" hreflang="fr" lang="fr" data-lang-link="fr">
+            <span aria-hidden="true">FR</span>
+            <span class="visually-hidden">Français</span>
+        </a>
+    </li>
+</ul>
+            </div>
+        </div>
+
+        <div class="site-footer__bottom">
+            <p class="site-footer__rights">© 2026 Soufia Gafsi</p>
+            <a class="site-footer__legal" href="/en/legal/">Legal notice &amp; privacy</a>
+            <p class="site-footer__tagline" lang="en">Designed with purpose. Built with passion.</p>
+            <a class="site-footer__top-link" href="#main">
+                <span>Back to top</span>
+                <span class="site-footer__top-icon"><svg class="icon icon--arrow-up" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+</span>
+            </a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

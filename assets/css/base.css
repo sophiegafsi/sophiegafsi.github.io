@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Base — reset, document, accessibility primitives, motion policy
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + var(--space-sm));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+/* Subtle film grain — static, decorative, never intercepts input */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+picture,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: var(--hairline);
+    text-underline-offset: 0.2em;
+}
+
+ul[class],
+ol[class] {
+    list-style: none;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+::selection {
+    background: var(--burgundy);
+    color: var(--ivory);
+}
+
+/* --- Focus: always visible for keyboard users ------------------------------ */
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.main:focus {
+    outline: none;
+}
+
+/* --- Accessibility helpers ------------------------------------------------- */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.skip-link {
+    position: fixed;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    z-index: var(--z-skip);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--ivory);
+    color: var(--obsidian);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transform: translateY(-200%);
+    transition: transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.skip-link:focus-visible {
+    transform: none;
+    outline-color: var(--ivory);
+}
+
+/* --- Entrance choreography ---------------------------------------------------
+   Content is visible by default. Only when JS is present (.js) is it held
+   back, and .is-ready (set by JS, with a 2.5 s inline failsafe) releases it. */
+.js [data-intro] {
+    opacity: 0.001; /* not 0: Chrome ignores elements painted at opacity 0 for LCP (Core Web Vitals) */
+}
+
+.js.is-ready [data-intro] {
+    animation: intro-rise var(--duration-intro) var(--ease-out-expo) both;
+    animation-delay: calc(var(--intro-step, 0) * var(--intro-stagger) + 80ms);
+}
+
+.js.no-intro [data-intro] {
+    opacity: 1;
+    animation: none;
+}
+
+[data-intro="0"] { --intro-step: 0; }
+[data-intro="1"] { --intro-step: 1; }
+[data-intro="2"] { --intro-step: 2; }
+[data-intro="3"] { --intro-step: 3; }
+[data-intro="4"] { --intro-step: 4; }
+[data-intro="5"] { --intro-step: 5; }
+[data-intro="6"] { --intro-step: 6; }
+[data-intro="7"] { --intro-step: 7; }
+[data-intro="8"] { --intro-step: 8; }
+[data-intro="9"] { --intro-step: 9; }
+
+@keyframes intro-rise {
+    from {
+        opacity: 0.001;
+        transform: translate3d(0, 1.25rem, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes intro-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Scroll reveal (enabled by JS through .has-reveal) ---------------------- */
+.has-reveal [data-reveal] {
+    transition:
+        opacity var(--duration-slow) var(--ease-out-expo),
+        transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.has-reveal [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+}
+
+/* --- Language / page transitions (cross-document View Transitions) --------- */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root) {
+        animation: 260ms var(--ease-in-out) both vt-out;
+    }
+
+    ::view-transition-new(root) {
+        animation: 420ms var(--ease-out-expo) both vt-in;
+    }
+}
+
+@keyframes vt-out {
+    to { opacity: 0; filter: blur(4px); }
+}
+
+@keyframes vt-in {
+    from { opacity: 0; transform: translate3d(0, 0.5rem, 0); }
+}
+
+/* --- Motion policy: honour the user's preference everywhere ---------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js [data-intro],
+    .has-reveal [data-reveal]:not(.is-revealed) {
+        opacity: 1;
+        transform: none;
+    }
+}

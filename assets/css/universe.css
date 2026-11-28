@@ -1,0 +1,689 @@
+/* ==========================================================================
+   Section 03 — My Technical Universe
+   Identity: technical and nocturnal. Deeper obsidian, a dotted construction
+   grid, a constellation (SG core, six domains on an orbit) beside a panel.
+   ≥ 48em: circular constellation; below: a 2-column list of domain cards.
+   ========================================================================== */
+
+.universe {
+    isolation: isolate;
+    overflow: clip;
+    background: var(--obsidian-deep);
+}
+
+.universe__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgb(182 161 139 / 0.16) 1px, transparent 1.4px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(70% 60% at 30% 55%, #000, transparent 80%);
+    mask-image: radial-gradient(70% 60% at 30% 55%, #000, transparent 80%);
+}
+
+.universe__backdrop::after {
+    content: "";
+    position: absolute;
+    right: -20rem;
+    top: 10%;
+    width: 44rem;
+    height: 44rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(112 32 51 / 0.22), transparent);
+}
+
+/* --- Head ------------------------------------------------------------------- */
+.universe__head {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.universe__title {
+    margin-top: var(--space-xs);
+}
+
+.universe__intro {
+    max-width: 30rem;
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+}
+
+.universe__note {
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+}
+
+@media (min-width: 64em) {
+    .universe__head {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        column-gap: var(--space-xl);
+        align-items: end;
+    }
+
+    .universe__head .section-kicker,
+    .universe__title {
+        grid-column: 1;
+    }
+
+    .universe__intro {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: end;
+    }
+}
+
+/* --- Layout: stage + panel ---------------------------------------------------- */
+.universe__layout {
+    display: grid;
+    gap: var(--space-xl);
+    margin-top: var(--space-xl);
+}
+
+@media (min-width: 64em) {
+    .universe__layout {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: clamp(2rem, 4vw, 5rem);
+        align-items: center;
+    }
+}
+
+/* --- Stage (mobile first: list of domain cards) ---------------------------- */
+.universe__stage {
+    position: relative;
+}
+
+.universe__map {
+    display: none;
+}
+
+.universe__core {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    margin: 0 auto var(--space-md);
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #1d1d23, var(--obsidian-deep));
+    box-shadow: 0 0 0 0.6rem rgb(112 32 51 / 0.12), 0 0 3rem rgb(112 32 51 / 0.35);
+}
+
+.universe__core .monogram {
+    width: 62%;
+    height: auto;
+}
+
+.universe__nodes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xs);
+}
+
+.universe__node {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    height: 100%;
+    min-height: 3.5rem;
+    padding: var(--space-xs) var(--space-sm);
+    border: var(--hairline) solid var(--color-line);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition:
+        border-color var(--duration-base) var(--ease-out-quart),
+        background-color var(--duration-base) var(--ease-out-quart);
+}
+
+.universe__dot {
+    position: relative;
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: var(--hairline) solid var(--champagne);
+    border-radius: 50%;
+    background: var(--obsidian-deep);
+    box-shadow: 0 0 0 0.35rem rgb(182 161 139 / 0.06);
+    transition:
+        background-color var(--duration-base) var(--ease-out-quart),
+        transform var(--duration-base) var(--ease-out-expo),
+        box-shadow var(--duration-base) var(--ease-out-quart);
+}
+
+/* A ring ripples once when a domain becomes active (not a loop) */
+.universe__dot::after {
+    content: "";
+    position: absolute;
+    inset: -0.45rem;
+    border: var(--hairline) solid var(--champagne);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.universe__node-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.universe__node-num {
+    font-size: var(--text-2xs);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--champagne);
+}
+
+.universe__node-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    transition: color var(--duration-base) var(--ease-out-quart);
+}
+
+.universe__node-count {
+    font-size: var(--text-2xs);
+    color: var(--color-text-subtle);
+}
+
+.universe__node.is-active,
+.universe__node:focus-visible {
+    border-color: var(--champagne);
+    background: var(--champagne-wash);
+}
+
+.universe__node.is-active .universe__node-label,
+.universe__node:focus-visible .universe__node-label {
+    color: var(--ivory);
+}
+
+.universe__node.is-active .universe__dot {
+    background: var(--burgundy-bright);
+    transform: scale(1.2);
+    box-shadow: 0 0 0 0.35rem rgb(112 32 51 / 0.35);
+}
+
+.universe__node.is-active .universe__dot::after {
+    animation: universe-ripple 900ms var(--ease-out-expo) 1;
+}
+
+@keyframes universe-ripple {
+    from { opacity: 0.9; transform: scale(0.6); }
+    to { opacity: 0; transform: scale(2.1); }
+}
+
+@media (hover: hover) {
+    .universe__node:hover {
+        border-color: var(--color-line-strong);
+    }
+
+    .universe__node:hover .universe__node-label {
+        color: var(--ivory);
+    }
+
+    .universe__node:hover .universe__dot {
+        transform: scale(1.15);
+    }
+}
+
+/* --- Stage ≥ 48em: the constellation ------------------------------------------ */
+@media (min-width: 48em) {
+    .universe__stage {
+        width: min(100%, 40rem);
+        aspect-ratio: 1;
+        margin-inline: auto;
+    }
+
+    .universe__map {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        fill: none;
+    }
+
+    .universe__ring {
+        stroke: var(--champagne-line);
+        stroke-width: 0.15;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .universe__ring--outer {
+        stroke: var(--champagne-line-strong);
+        stroke-dasharray: 0.004 0.012;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    .universe__ring--inner {
+        stroke: var(--color-line-strong);
+    }
+
+    /* Stroke width in viewBox units (≈ 1px at 40rem):
+       keeps the thickness proportional to the constellation. */
+    .universe__ray {
+        stroke: var(--champagne-line);
+        stroke-width: 0.16;
+        transition: stroke var(--duration-base) var(--ease-out-quart), stroke-width var(--duration-base) var(--ease-out-quart);
+    }
+
+    .universe__ray.is-active {
+        stroke: var(--champagne);
+        stroke-width: 0.3;
+    }
+
+    .universe__core {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 22%;
+        margin: 0;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 0 1.2rem rgb(112 32 51 / 0.1), 0 0 5rem rgb(112 32 51 / 0.4);
+    }
+
+    .universe__nodes {
+        position: absolute;
+        inset: 0;
+        display: block;
+    }
+
+    /* Six domains, clockwise from the top (radius 38% = the outer ring).
+       The node is anchored on its dot (padding 0.5rem + half dot 0.575rem),
+       so each dot sits exactly at the end of its ray; the label hangs below. */
+    .universe__item {
+        --a: -90deg;
+        position: absolute;
+        left: calc(50% + cos(var(--a)) * 38%);
+        top: calc(50% + sin(var(--a)) * 38%);
+        transform: translate(-50%, -1.075rem);
+    }
+
+    .universe__item:nth-child(2) { --a: -30deg; }
+    .universe__item:nth-child(3) { --a: 30deg; }
+    .universe__item:nth-child(4) { --a: 90deg; }
+    .universe__item:nth-child(5) { --a: 150deg; }
+    .universe__item:nth-child(6) { --a: 210deg; }
+
+    .universe__node {
+        position: relative;
+        flex-direction: column;
+        gap: var(--space-2xs);
+        width: 9.5rem;
+        min-height: 0;
+        padding: var(--space-2xs);
+        border: 0;
+        background: none;
+        text-align: center;
+    }
+
+    .universe__node.is-active,
+    .universe__node:focus-visible {
+        background: none;
+    }
+
+    .universe__dot {
+        width: 1.15rem;
+        height: 1.15rem;
+        background: var(--obsidian-deep);
+    }
+
+    .universe__node-text {
+        justify-items: center;
+        padding: 0.35rem 0.75rem;
+        border-radius: var(--radius-pill);
+        background: rgb(11 11 14 / 0.75);
+        /* Inset shadow instead of a transparent border: Chrome painted the
+           transparent border of these pills as a visible ring while fading in. */
+        box-shadow: inset 0 0 0 1px transparent;
+        transition: box-shadow var(--duration-base) var(--ease-out-quart);
+    }
+
+    .universe__node.is-active .universe__node-text {
+        box-shadow: inset 0 0 0 1px var(--color-line-strong);
+    }
+
+    .universe__node-label {
+        font-size: var(--text-sm);
+    }
+}
+
+/* --- Panels ------------------------------------------------------------------- */
+.universe__panels {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+}
+
+.universe__panel {
+    position: relative;
+    padding: var(--space-lg) var(--space-md);
+    border: var(--hairline) solid var(--color-line);
+    border-left: 2px solid var(--burgundy-bright);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(160deg, rgb(243 239 231 / 0.035), transparent 60%), var(--obsidian);
+    scroll-margin-top: calc(var(--header-height) + var(--space-md));
+}
+
+@media (min-width: 40em) {
+    .universe__panel {
+        padding: var(--space-lg);
+    }
+}
+
+.universe__panel[hidden] {
+    display: none;
+}
+
+.universe__panel:focus-visible {
+    outline-offset: 6px;
+}
+
+.universe__panel-head {
+    padding-bottom: var(--space-md);
+    border-bottom: var(--hairline) solid var(--color-line);
+}
+
+.universe__panel-pos {
+    font-size: var(--text-2xs);
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+    color: var(--champagne);
+}
+
+.universe__panel-title {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+}
+
+.universe__panel-status {
+    margin-top: 0.25rem;
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.universe__techs {
+    display: grid;
+    margin-top: var(--space-xs);
+}
+
+@media (min-width: 30em) {
+    .universe__techs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-md);
+    }
+}
+
+/* Technology row: logo (when its licence allows) or typographic monogram */
+.tech {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-block: var(--space-sm);
+    border-bottom: var(--hairline) solid var(--color-line);
+}
+
+.tech__mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: 50%;
+    color: var(--champagne);
+    transition: border-color var(--duration-base) var(--ease-out-quart), background-color var(--duration-base) var(--ease-out-quart), color var(--duration-base) var(--ease-out-quart);
+}
+
+.tech-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: currentColor;
+}
+
+.tech-mono {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-sm);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.tech__body {
+    display: grid;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.tech__name {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ivory);
+}
+
+.tech__used {
+    margin-top: 0.15rem;
+    font-size: var(--text-2xs);
+    letter-spacing: 0.02em;
+    color: var(--color-text-subtle);
+}
+
+@media (hover: hover) {
+    .tech:hover .tech__mark {
+        border-color: var(--champagne);
+        background: var(--champagne-wash);
+        color: var(--ivory);
+    }
+}
+
+/* Panel change: content rises in, technologies follow in sequence */
+.universe__panel.is-entering {
+    animation: universe-panel 650ms var(--ease-out-expo) both;
+}
+
+.universe__panel.is-entering .tech {
+    animation: universe-tech 650ms var(--ease-out-expo) both;
+}
+
+.universe__panel.is-entering .tech:nth-child(2) { animation-delay: 50ms; }
+.universe__panel.is-entering .tech:nth-child(3) { animation-delay: 100ms; }
+.universe__panel.is-entering .tech:nth-child(4) { animation-delay: 150ms; }
+.universe__panel.is-entering .tech:nth-child(n + 5) { animation-delay: 200ms; }
+
+@keyframes universe-panel {
+    from { opacity: 0; transform: translate3d(0, 0.75rem, 0); }
+}
+
+@keyframes universe-tech {
+    from { opacity: 0; transform: translate3d(-0.5rem, 0, 0); }
+}
+
+/* --- Exploring the Future: distinct, explicitly "not acquired" --------------- */
+.future {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-2xl);
+    padding: var(--space-lg) var(--space-md);
+    border: var(--hairline) dashed var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background:
+        radial-gradient(60% 120% at 100% 0%, rgb(112 32 51 / 0.2), transparent 70%),
+        rgb(16 16 20 / 0.6);
+}
+
+@media (min-width: 40em) {
+    .future {
+        padding: var(--space-xl) var(--space-lg);
+    }
+}
+
+@media (min-width: 64em) {
+    .future {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+        align-items: start;
+        gap: var(--space-xl);
+    }
+}
+
+.future__status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--champagne);
+}
+
+/* Static "work in progress" marker: an open ring, never animated in a loop */
+.future__pulse {
+    width: 0.6rem;
+    height: 0.6rem;
+    border: var(--hairline) dashed var(--champagne);
+    border-radius: 50%;
+}
+
+.future__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+}
+
+.future__note {
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.future__list {
+    display: grid;
+}
+
+.future__list .tech__mark {
+    border-style: dashed;
+}
+
+.future__ambition {
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--burgundy-bright);
+}
+
+.future__ambition-label {
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.future__ambition blockquote {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-md);
+    line-height: 1.45;
+    color: var(--color-text-muted);
+}
+
+/* --- Logo credits ------------------------------------------------------------- */
+.universe__credits {
+    margin-top: var(--space-lg);
+    font-size: var(--text-xs);
+    color: var(--color-text-subtle);
+}
+
+.universe__credits summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: var(--text-2xs);
+    font-weight: 500;
+}
+
+.universe__credits summary:hover {
+    color: var(--ivory);
+}
+
+.universe__credits p {
+    max-width: 48rem;
+}
+
+.universe__credits ul {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: var(--space-xs);
+}
+
+/* --- Motion: the constellation draws itself on reveal -------------------------- */
+@media (min-width: 48em) {
+    .has-reveal .universe__stage .universe__ring--outer {
+        stroke-dashoffset: 0;
+    }
+
+    .has-reveal .universe__stage .universe__item {
+        transition: opacity 800ms var(--ease-out-expo);
+    }
+
+    .has-reveal .universe__stage:not(.is-revealed) .universe__item {
+        opacity: 0;
+    }
+
+    .universe__item:nth-child(1) { transition-delay: 200ms; }
+    .universe__item:nth-child(2) { transition-delay: 280ms; }
+    .universe__item:nth-child(3) { transition-delay: 360ms; }
+    .universe__item:nth-child(4) { transition-delay: 440ms; }
+    .universe__item:nth-child(5) { transition-delay: 520ms; }
+    .universe__item:nth-child(6) { transition-delay: 600ms; }
+
+    .has-reveal .universe__stage .universe__core {
+        transition: transform 1200ms var(--ease-out-expo), opacity 900ms var(--ease-out-expo);
+    }
+
+    .has-reveal .universe__stage:not(.is-revealed) .universe__core {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+}
+
+/* Scroll-driven: the dotted outer orbit turns slowly while the section crosses the screen */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 48em) {
+        .universe__ring--outer {
+            animation: universe-orbit linear both;
+            animation-timeline: view();
+        }
+    }
+}
+
+@keyframes universe-orbit {
+    from { transform: rotate(-25deg); }
+    to { transform: rotate(25deg); }
+}
+
+@media print {
+    .universe__stage,
+    .universe__backdrop,
+    .universe__credits {
+        display: none;
+    }
+
+    .universe__panel[hidden] {
+        display: block;
+    }
+}

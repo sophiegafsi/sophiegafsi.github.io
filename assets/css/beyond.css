@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Section 07 — Beyond the Code
+   Identity: a short, warm breath between method and ambition. Two passions,
+   drawn as fine line art (never photographs), on an asymmetric grid.
+   ========================================================================== */
+
+.beyond {
+    isolation: isolate;
+    overflow: clip;
+    background:
+        radial-gradient(40rem 26rem at 0% 100%, rgb(112 32 51 / 0.22), transparent 70%),
+        var(--obsidian);
+}
+
+.beyond__grid {
+    display: grid;
+    gap: var(--space-xl);
+}
+
+@media (min-width: 64em) {
+    .beyond__grid {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: clamp(2.5rem, 5vw, 6rem);
+        align-items: start;
+    }
+
+    .beyond__head {
+        position: sticky;
+        top: calc(var(--header-height) + var(--space-lg));
+    }
+}
+
+.beyond__title {
+    margin-top: var(--space-xs);
+}
+
+.beyond__title em {
+    font-style: italic;
+    color: var(--champagne);
+}
+
+.beyond__intro {
+    max-width: 26rem;
+    margin-top: var(--space-md);
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+}
+
+.passions {
+    display: grid;
+    gap: var(--space-md);
+}
+
+@media (min-width: 48em) {
+    .passions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Asymmetry: the second card sits lower */
+    .passion:nth-child(2) {
+        margin-top: var(--space-xl);
+    }
+}
+
+.passion article {
+    height: 100%;
+    overflow: hidden;
+    border: var(--hairline) solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: rgb(16 16 20 / 0.6);
+    transition: border-color var(--duration-base) var(--ease-out-quart), transform 600ms var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+    .passion article:hover {
+        border-color: var(--color-line-strong);
+        transform: translate3d(0, -0.35rem, 0);
+    }
+}
+
+.passion__art {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-bottom: var(--hairline) solid var(--color-line);
+    background:
+        radial-gradient(90% 90% at 30% 100%, rgb(112 32 51 / 0.5), transparent 70%),
+        linear-gradient(160deg, #1c1c22, #111115);
+}
+
+.passion--nature .passion__art {
+    background:
+        radial-gradient(90% 90% at 70% 100%, rgb(182 161 139 / 0.16), transparent 70%),
+        linear-gradient(160deg, #1a1b1d, #111114);
+}
+
+.passion__art svg {
+    position: absolute;
+    inset: 8% 6%;
+    width: 88%;
+    height: 84%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--champagne);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+}
+
+.passion__art .is-faint {
+    stroke: var(--color-line-strong);
+    stroke-width: 1;
+}
+
+.passion__art .is-dot {
+    fill: var(--champagne);
+    stroke: none;
+}
+
+.passion__num {
+    position: absolute;
+    left: var(--space-md);
+    top: var(--space-sm);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.16em;
+    color: var(--champagne);
+}
+
+.passion__body {
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+}
+
+.passion__name {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: var(--text-xl);
+    line-height: 1.1;
+}
+
+.passion__text {
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.passion__values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: var(--space-md);
+}
+
+.passion__values li {
+    padding: 0.25rem 0.8rem;
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    color: var(--ivory);
+}
+
+/* Line art draws itself on reveal */
+.has-reveal .passion__art path {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 2200ms var(--ease-in-out) 200ms;
+}
+
+.has-reveal .passion:not(.is-revealed) .passion__art path {
+    stroke-dashoffset: 900;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .passion article:hover .passion__art svg {
+        transform: translate3d(0, -0.25rem, 0) scale(1.02);
+        transition: transform 900ms var(--ease-out-expo);
+    }
+}

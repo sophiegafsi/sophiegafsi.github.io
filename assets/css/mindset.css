@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Section 06 — Engineering Mindset
+   Identity: a technical "circuit". Five nodes on one line (vertical on
+   mobile), a progress beam that follows the cycle (JS: hover, focus, or a
+   single pass on arrival), a dashed return loop from Evolve to Understand.
+   All content is always visible: the interaction only highlights.
+   ========================================================================== */
+
+.mindset {
+    --progress: 1;  /* fully lit without JavaScript; mindset.js takes over */
+    isolation: isolate;
+    overflow: clip;
+    background: var(--obsidian-deep);
+}
+
+.mindset__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, transparent calc(100% - 1px), rgb(182 161 139 / 0.05) 0) 0 0 / calc(100% / 6) 100%,
+        radial-gradient(45rem 30rem at 85% 15%, rgb(112 32 51 / 0.2), transparent 70%);
+}
+
+.mindset__head {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.mindset__title {
+    margin-top: var(--space-xs);
+}
+
+.mindset__line {
+    display: block;
+}
+
+.mindset__title em {
+    font-style: italic;
+    color: var(--champagne);
+}
+
+.mindset__intro {
+    max-width: 30rem;
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 64em) {
+    .mindset__head {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        column-gap: var(--space-xl);
+        align-items: end;
+    }
+
+    .mindset__head .section-kicker,
+    .mindset__title {
+        grid-column: 1;
+    }
+
+    .mindset__intro {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+}
+
+/* --- Cycle --------------------------------------------------------------------- */
+.cycle {
+    position: relative;
+    margin-top: var(--space-xl);
+}
+
+.cycle__track {
+    position: absolute;
+    left: 1.25rem;
+    top: 1.25rem;
+    bottom: 4rem;
+    width: 1px;
+    pointer-events: none;
+}
+
+.cycle__line {
+    position: absolute;
+    inset: 0;
+    background: var(--color-line);
+}
+
+.cycle__progress {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--champagne), var(--burgundy-bright));
+    transform: scaleY(var(--progress));
+    transform-origin: top;
+    transition: transform 700ms var(--ease-out-expo);
+}
+
+.cycle__return {
+    display: none;
+}
+
+.cycle__steps {
+    display: grid;
+    gap: var(--space-md);
+}
+
+/* Step = node + card */
+.step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-sm);
+}
+
+.step__node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: 50%;
+    background: var(--obsidian-deep);
+    transition: border-color 500ms var(--ease-out-quart), background-color 500ms var(--ease-out-quart), box-shadow 500ms var(--ease-out-quart);
+}
+
+.step__num {
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--champagne);
+    transition: color 500ms var(--ease-out-quart);
+}
+
+.step__card {
+    padding: var(--space-md);
+    border: var(--hairline) solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(160deg, rgb(243 239 231 / 0.03), transparent 60%), rgb(16 16 20 / 0.55);
+    transition: border-color 500ms var(--ease-out-quart), transform 500ms var(--ease-out-expo), background-color 500ms var(--ease-out-quart);
+}
+
+.step__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-xl);
+    line-height: 1.1;
+}
+
+.step__text {
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.step__label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.step__quality {
+    margin-top: var(--space-md);
+}
+
+.step__value {
+    display: inline-flex;
+    padding: 0.2rem 0.75rem;
+    border: var(--hairline) solid var(--burgundy-bright);
+    border-radius: var(--radius-pill);
+    background: rgb(112 32 51 / 0.25);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--ivory);
+}
+
+.step__practice {
+    margin-top: var(--space-sm);
+    padding-left: var(--space-xs);
+    border-left: 1px solid var(--champagne);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+}
+
+/* Lit steps (≤ active) and the current one */
+.step.is-lit .step__node,
+.cycle:not(.is-enhanced) .step__node {
+    border-color: var(--champagne);
+    background: var(--champagne);
+    box-shadow: 0 0 0 0.35rem rgb(182 161 139 / 0.12), 0 0 1.5rem rgb(182 161 139 / 0.35);
+}
+
+.step.is-lit .step__num,
+.cycle:not(.is-enhanced) .step__num {
+    color: var(--obsidian);
+}
+
+.step.is-current .step__card {
+    border-color: var(--color-line-strong);
+    background-color: rgb(22 22 27 / 0.9);
+    transform: translate3d(0, -0.35rem, 0);
+}
+
+.cycle__loop {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+    margin-left: 3.5rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-md);
+    color: var(--champagne);
+}
+
+.cycle__loop-icon {
+    font-style: normal;
+    font-size: 1.2em;
+}
+
+/* --- Desktop: one horizontal circuit -------------------------------------------- */
+@media (min-width: 64em) {
+    .cycle__track {
+        left: 10%;
+        right: 10%;
+        top: 1.25rem;
+        bottom: auto;
+        width: auto;
+        height: 1px;
+    }
+
+    .cycle__progress {
+        background: linear-gradient(90deg, var(--champagne), var(--burgundy-bright));
+        transform: scaleX(var(--progress));
+        transform-origin: left;
+    }
+
+    .cycle__return {
+        display: block;
+        width: 80%;
+        height: 2.75rem;
+        margin: 0.75rem auto 0;
+        overflow: visible;
+        fill: none;
+        stroke: var(--color-line-strong);
+        stroke-width: 1;
+        stroke-dasharray: 4 6;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .cycle__steps {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--space-sm);
+    }
+
+    .step {
+        grid-template-columns: minmax(0, 1fr);   /* never wider than its column */
+        justify-items: center;
+        gap: var(--space-md);
+    }
+
+    .step__card {
+        align-self: stretch;
+        width: 100%;
+        padding: var(--space-md);
+    }
+
+    .cycle {
+        padding-bottom: 0;
+    }
+
+    .cycle__loop {
+        display: flex;
+        justify-content: center;
+        margin: 0.5rem 0 0;
+    }
+}
+
+@media (min-width: 64em) {
+    .step__title {
+        font-size: clamp(1.35rem, 0.75rem + 1.05vw, 1.85rem);
+        overflow-wrap: anywhere;
+    }
+}
+
+/* --- Reveal ------------------------------------------------------------------- */
+.has-reveal .cycle .step {
+    transition: opacity 800ms var(--ease-out-expo), transform 800ms var(--ease-out-expo);
+}
+
+.has-reveal .cycle:not(.is-revealed) .step {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+}
+
+.cycle .step:nth-child(2) { transition-delay: 90ms; }
+.cycle .step:nth-child(3) { transition-delay: 180ms; }
+.cycle .step:nth-child(4) { transition-delay: 270ms; }
+.cycle .step:nth-child(5) { transition-delay: 360ms; }
+
+.cycle__return .cycle__arrow {
+    stroke-dasharray: none;
+    stroke: var(--champagne);
+}

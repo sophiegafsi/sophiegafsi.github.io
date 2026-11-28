@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sophiegafsi.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/"/>
+  </url>
+  <url>
+    <loc>https://sophiegafsi.github.io/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/"/>
+  </url>
+  <url>
+    <loc>https://sophiegafsi.github.io/en/work/enterprise-workforce-management/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/work/enterprise-workforce-management/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/work/enterprise-workforce-management/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/"/>
+  </url>
+  <url>
+    <loc>https://sophiegafsi.github.io/fr/work/enterprise-workforce-management/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/work/enterprise-workforce-management/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/work/enterprise-workforce-management/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/"/>
+  </url>
+  <url>
+    <loc>https://sophiegafsi.github.io/en/work/freelink/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/work/freelink/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/work/freelink/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/"/>
+  </url>
+  <url>
+    <loc>https://sophiegafsi.github.io/fr/work/freelink/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/work/freelink/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/work/freelink/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/"/>
+  </url>
+  <url>
+    <loc>https://sophiegafsi.github.io/en/work/sahacare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/work/sahacare/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/work/sahacare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/"/>
+  </url>
+  <url>
+    <loc>https://sophiegafsi.github.io/fr/work/sahacare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/work/sahacare/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/work/sahacare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/"/>
+  </url>
+</urlset>

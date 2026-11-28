@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src &#039;self&#039;; script-src &#039;self&#039; &#039;sha256-N81e8NH/Karb2tE8Z/QwBCa0QzJ8kqt7FryKDW7Epe8=&#039;; style-src &#039;self&#039;; img-src &#039;self&#039; data:; font-src &#039;self&#039;; connect-src &#039;self&#039;; media-src &#039;self&#039;; form-action &#039;self&#039;; base-uri &#039;self&#039;; object-src &#039;none&#039;; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SahaCare — Étude de cas · Soufia Gafsi</title>
+    <meta name="description" content="Une application mobile de santé qui aide les patients à gérer leurs traitements, du calendrier thérapeutique aux rappels et aux statistiques d’observance.">
+    <link rel="canonical" href="https://sophiegafsi.github.io/fr/work/sahacare/">
+    <link rel="alternate" hreflang="en" href="https://sophiegafsi.github.io/en/work/sahacare/">
+    <link rel="alternate" hreflang="fr" href="https://sophiegafsi.github.io/fr/work/sahacare/">
+    <link rel="alternate" hreflang="x-default" href="https://sophiegafsi.github.io/">
+    <meta name="theme-color" content="#101014">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="/assets/img/favicon.svg?v=1795525161" type="image/svg+xml">
+
+    <link rel="preload" href="/assets/fonts/playfair-display-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/playfair-display-italic-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/tokens.css?v=1795609181">
+    <link rel="stylesheet" href="/assets/css/base.css?v=1795703928">
+    <link rel="stylesheet" href="/assets/css/layout.css?v=1795627529">
+    <link rel="stylesheet" href="/assets/css/components.css?v=1795704978">
+    <link rel="stylesheet" href="/assets/css/header.css?v=1795699281">
+    <link rel="stylesheet" href="/assets/css/hero.css?v=1795703928">
+    <link rel="stylesheet" href="/assets/css/sections.css?v=1795699353">
+    <link rel="stylesheet" href="/assets/css/work.css?v=1795699858">
+    <link rel="stylesheet" href="/assets/css/case-study.css?v=1795606342">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Soufia Gafsi — Portfolio">
+    <meta property="og:title" content="SahaCare — Étude de cas · Soufia Gafsi">
+    <meta property="og:description" content="Une application mobile de santé qui aide les patients à gérer leurs traitements, du calendrier thérapeutique aux rappels et aux statistiques d’observance.">
+    <meta property="og:url" content="https://sophiegafsi.github.io/fr/work/sahacare/">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="profile:first_name" content="Soufia">
+    <meta property="profile:last_name" content="Gafsi">
+    <meta property="og:image" content="https://sophiegafsi.github.io/assets/img/og/og-fr.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Soufia Gafsi, étudiante ingénieure en génie logiciel — I don’t just build software. I build possibilities.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://sophiegafsi.github.io/assets/img/og/og-fr.jpg">
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            try {
+                if (window.sessionStorage.getItem('sg:intro-seen')) {
+                    root.classList.add('no-intro', 'is-ready');
+                }
+            } catch (error) {}
+            window.setTimeout(function () { root.classList.add('is-ready'); }, 2500);
+        })();
+    </script>
+    <script type="module" src="/assets/js/main.js?v=1795699497"></script>
+</head>
+<body class="page page--case-study">
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+    <header class="site-header" data-header>
+    <div class="site-header__inner container" data-intro="0">
+        <a class="brand" href="/fr/" aria-label="Soufia Gafsi Génie logiciel — retour à l’accueil">
+            <svg class="monogram" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+    <circle class="monogram__ring" cx="24" cy="24" r="22.5" pathLength="1"/>
+    <g class="monogram__orbit">
+        <circle class="monogram__dot" cx="24" cy="1.5" r="1.6"/>
+    </g>
+    <text class="monogram__s" x="13.2" y="31">S</text>
+    <text class="monogram__g" x="23.4" y="31">G</text>
+    <line class="monogram__rule" x1="14" y1="36" x2="34" y2="36"/>
+</svg>
+            <span class="brand__text" aria-hidden="true">
+                <span class="brand__name">Soufia Gafsi</span>
+                <span class="brand__role">Génie logiciel</span>
+            </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navigation principale">
+            <ul class="site-nav__list">
+                <li>
+                    <a class="site-nav__link" href="/fr/#about">
+                        <span class="site-nav__num" aria-hidden="true">02</span>
+                        <span class="site-nav__label">À propos</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="site-nav__link" href="/fr/#skills">
+                        <span class="site-nav__num" aria-hidden="true">03</span>
+                        <span class="site-nav__label">Compétences</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="site-nav__link is-active" href="/fr/#work">
+                        <span class="site-nav__num" aria-hidden="true">04</span>
+                        <span class="site-nav__label">Projets</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="site-nav__link" href="/fr/#journey">
+                        <span class="site-nav__num" aria-hidden="true">05</span>
+                        <span class="site-nav__label">Parcours</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="site-nav__link" href="/fr/#contact">
+                        <span class="site-nav__num" aria-hidden="true">09</span>
+                        <span class="site-nav__label">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="site-header__actions">
+            <a class="recruiter-link" href="/fr/recruiter/">
+                <span class="recruiter-link__badge" aria-hidden="true">60s</span>
+                <span class="recruiter-link__label" aria-hidden="true">Mode Recruteur</span>
+                <span class="visually-hidden">Mode Recruteur 60 secondes</span>
+            </a>
+            <ul class="lang-switch" aria-label="Choisir la langue">
+    <li>
+        <a class="lang-switch__link" href="/en/work/sahacare/" hreflang="en" lang="en" data-lang-link="en">
+            <span aria-hidden="true">EN</span>
+            <span class="visually-hidden">English</span>
+        </a>
+    </li>
+    <li>
+        <a class="lang-switch__link" href="/fr/work/sahacare/" hreflang="fr" lang="fr" data-lang-link="fr" aria-current="true">
+            <span aria-hidden="true">FR</span>
+            <span class="visually-hidden">Français</span>
+        </a>
+    </li>
+</ul>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+                <span class="menu-toggle__label">Menu</span>
+                <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<dialog class="menu" id="site-menu" aria-label="Menu du site" data-menu>
+    <div class="menu__inner container">
+        <div class="menu__top">
+            <span class="menu__brand" aria-hidden="true"><svg class="monogram" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+    <circle class="monogram__ring" cx="24" cy="24" r="22.5" pathLength="1"/>
+    <g class="monogram__orbit">
+        <circle class="monogram__dot" cx="24" cy="1.5" r="1.6"/>
+    </g>
+    <text class="monogram__s" x="13.2" y="31">S</text>
+    <text class="monogram__g" x="23.4" y="31">G</text>
+    <line class="monogram__rule" x1="14" y1="36" x2="34" y2="36"/>
+</svg>
+</span>
+            <button class="menu__close" type="button" data-menu-close>
+                <span class="menu__close-label">Fermer le menu</span>
+                <svg class="icon icon--close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+
+        <nav class="menu__nav" aria-label="Navigation principale">
+            <ol class="menu__list">
+                <li class="menu__item">
+                    <a class="menu__link" href="/fr/#about">
+                        <span class="menu__num" aria-hidden="true">02</span>
+                        <span class="menu__label">À propos</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/fr/#skills">
+                        <span class="menu__num" aria-hidden="true">03</span>
+                        <span class="menu__label">Compétences</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link is-active" href="/fr/#work">
+                        <span class="menu__num" aria-hidden="true">04</span>
+                        <span class="menu__label">Projets</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/fr/#journey">
+                        <span class="menu__num" aria-hidden="true">05</span>
+                        <span class="menu__label">Parcours</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/fr/#mindset">
+                        <span class="menu__num" aria-hidden="true">06</span>
+                        <span class="menu__label">Méthode</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/fr/#beyond">
+                        <span class="menu__num" aria-hidden="true">07</span>
+                        <span class="menu__label">Au-delà du code</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/fr/#international">
+                        <span class="menu__num" aria-hidden="true">08</span>
+                        <span class="menu__label">Europe 2027</span>
+                    </a>
+                </li>
+                <li class="menu__item">
+                    <a class="menu__link" href="/fr/#contact">
+                        <span class="menu__num" aria-hidden="true">09</span>
+                        <span class="menu__label">Contact</span>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+
+        <div class="menu__footer">
+            <a class="recruiter-link recruiter-link--large" href="/fr/recruiter/">
+                <span class="recruiter-link__badge" aria-hidden="true">60s</span>
+                <span class="recruiter-link__label">Mode Recruteur 60 secondes</span>
+            </a>
+            <ul class="lang-switch" aria-label="Choisir la langue">
+    <li>
+        <a class="lang-switch__link" href="/en/work/sahacare/" hreflang="en" lang="en" data-lang-link="en">
+            <span aria-hidden="true">EN</span>
+            <span class="visually-hidden">English</span>
+        </a>
+    </li>
+    <li>
+        <a class="lang-switch__link" href="/fr/work/sahacare/" hreflang="fr" lang="fr" data-lang-link="fr" aria-current="true">
+            <span aria-hidden="true">FR</span>
+            <span class="visually-hidden">Français</span>
+        </a>
+    </li>
+</ul>
+            <ul class="social" aria-label="Profils professionnels">
+    <li>
+        <a class="social__link" href="https://github.com/sophiegafsi" target="_blank" rel="me noopener">
+            <svg class="icon icon--github" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <span class="social__label">GitHub</span>
+            <span class="visually-hidden">(s’ouvre dans un nouvel onglet)</span>
+        </a>
+    </li>
+    <li>
+        <a class="social__link" href="https://linkedin.com/in/gafsi-soufia" target="_blank" rel="me noopener">
+            <svg class="icon icon--linkedin" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            <span class="social__label">LinkedIn</span>
+            <span class="visually-hidden">(s’ouvre dans un nouvel onglet)</span>
+        </a>
+    </li>
+</ul>
+        </div>
+    </div>
+</dialog>
+    <main id="main" class="main" tabindex="-1">
+        <article class="cs" aria-labelledby="cs-title">
+    <!-- Hero ------------------------------------------------------------- -->
+    <header class="cs-hero">
+        <div class="cs-hero__backdrop" aria-hidden="true"><span class="cs-hero__glow"></span></div>
+        <div class="cs-hero__inner container">
+            <div class="cs-hero__content">
+                <a class="cs-back" href="/fr/#work" data-intro="1">
+                    <svg class="icon icon--arrow-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+                    <span>Tous les projets</span>
+                </a>
+                <p class="cs-hero__kicker" data-intro="1">
+                    <span class="cs-hero__index">03</span>
+                    <span class="cs-hero__rule" aria-hidden="true"></span>
+                    <span>Étude de cas</span>
+                </p>
+                <h1 class="cs-hero__title" id="cs-title" data-intro="2">SahaCare</h1>
+                <p class="cs-hero__tagline" data-intro="3">Application de santé numérique</p>
+                <p class="cs-hero__signature" lang="en" data-intro="4">Engineering technology around human needs.</p>
+                <dl class="cs-facts" aria-label="Détails du projet" data-intro="5">
+                    <div class="cs-facts__item">
+                        <dt>Type</dt>
+                        <dd>Projet académique — ESPRIT</dd>
+                    </div>
+                    <div class="cs-facts__item">
+                        <dt>Plateforme</dt>
+                        <dd>Application mobile</dd>
+                    </div>
+                    <div class="cs-facts__item">
+                        <dt>Année</dt>
+                        <dd>2026</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <figure class="cs-hero__media" data-intro="4" data-depth>
+                <div class="device device--phone">
+    <span class="device__ghost" aria-hidden="true"></span>
+    <div class="device__body">
+        <div class="device__screen">
+            <div class="plate plate--phone" aria-hidden="true">
+                <span class="plate__grid"></span>
+                <span class="plate__bar">
+                    <span>Fig. 03</span>
+                    <span>SahaCare</span>
+                </span>
+                <span class="plate__orbit"></span>
+                <span class="plate__initials">SC</span>
+                <span class="plate__signature" lang="en">Engineering technology around human needs.</span>
+            </div>
+        </div>
+        <span class="device__island" aria-hidden="true"></span>
+    </div>
+</div>
+                <figcaption class="work-item__caption">Illustration — pas une capture d’écran</figcaption>
+            </figure>
+        </div>
+    </header>
+
+    <!-- Body: sticky table of contents + sections ------------------------ -->
+    <div class="cs-body container">
+        <nav class="cs-toc" aria-label="Dans cette étude de cas">
+            <div class="cs-toc__inner">
+                <p class="cs-toc__title" aria-hidden="true">Dans cette étude de cas</p>
+                <ol class="cs-toc__list">
+                    <li>
+                        <a class="cs-toc__link" href="#overview" data-nav-link="overview">
+                            <span class="cs-toc__num" aria-hidden="true">01</span>
+                            <span>Présentation du projet</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#contribution" data-nav-link="contribution">
+                            <span class="cs-toc__num" aria-hidden="true">02</span>
+                            <span>Ma contribution</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#architecture" data-nav-link="architecture">
+                            <span class="cs-toc__num" aria-hidden="true">03</span>
+                            <span>Architecture technique</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#features" data-nav-link="features">
+                            <span class="cs-toc__num" aria-hidden="true">04</span>
+                            <span>Fonctionnalités clés</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#technologies" data-nav-link="technologies">
+                            <span class="cs-toc__num" aria-hidden="true">05</span>
+                            <span>Technologies</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="cs-toc__link" href="#results" data-nav-link="results">
+                            <span class="cs-toc__num" aria-hidden="true">06</span>
+                            <span>Résultats &amp; validation</span>
+                        </a>
+                    </li>
+                </ol>
+            </div>
+        </nav>
+
+        <div class="cs-content">
+            <section class="cs-section cs-section--overview" id="overview" aria-labelledby="overview-title" data-reveal>
+                <h2 class="cs-section__title" id="overview-title">
+                    <span class="cs-section__num" aria-hidden="true">01</span>
+                    <span>Présentation du projet</span>
+                </h2>
+
+                <p class="cs-lead">Une application mobile de santé qui aide les patients à gérer leurs traitements, du calendrier thérapeutique aux rappels et aux statistiques d’observance.</p>
+                <p class="cs-context"><span class="cs-label">Contexte</span> Projet académique en équipe à ESPRIT (2026).</p>
+            </section>
+            <section class="cs-section cs-section--contribution" id="contribution" aria-labelledby="contribution-title" data-reveal>
+                <h2 class="cs-section__title" id="contribution-title">
+                    <span class="cs-section__num" aria-hidden="true">02</span>
+                    <span>Ma contribution</span>
+                </h2>
+
+                <div class="cs-scope">
+                    <p class="cs-label">Mon périmètre</p>
+                    <p>SahaCare a été réalisée en équipe. Ma contribution porte sur le module de gestion des médicaments ; le reste de l’application a été développé par les autres membres de l’équipe.</p>
+                </div>
+                <ol class="cs-points">
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">01</span><span>Gestion avancée des traitements</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">02</span><span>Calendrier thérapeutique</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">03</span><span>Rappels et notifications locales</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">04</span><span>Gestion intelligente des stocks</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">05</span><span>Statistiques d’observance</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">06</span><span>OCR des ordonnances</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">07</span><span>Génération de rapports PDF</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">08</span><span>Isolation des données par utilisateur</span></li>
+                    <li class="cs-points__item"><span class="cs-points__num" aria-hidden="true">09</span><span>Tests logiciels</span></li>
+                </ol>
+            </section>
+            <section class="cs-section cs-section--architecture" id="architecture" aria-labelledby="architecture-title" data-reveal>
+                <h2 class="cs-section__title" id="architecture-title">
+                    <span class="cs-section__num" aria-hidden="true">03</span>
+                    <span>Architecture technique</span>
+                </h2>
+
+                <ol class="cs-arch">
+                    <li class="cs-arch__layer">
+                        <div class="cs-arch__head">
+                            <p class="cs-arch__label">Interface mobile</p>
+                        </div>
+                        <ul class="tags tags--small cs-arch__items">
+                            <li class="tag">Flutter</li>
+                            <li class="tag">Dart</li>
+                        </ul>
+                    </li>
+                    <li class="cs-arch__layer is-mine">
+                        <div class="cs-arch__head">
+                            <p class="cs-arch__label">Module médicaments</p>
+                            <p class="cs-arch__mine">Mon périmètre</p>
+                        </div>
+                        <ul class="tags tags--small cs-arch__items">
+                            <li class="tag">Tesseract OCR — ordonnances</li>
+                            <li class="tag">fl_chart — statistiques d’observance</li>
+                            <li class="tag">flutter_local_notifications — rappels</li>
+                            <li class="tag">Rapports médicaux PDF</li>
+                        </ul>
+                    </li>
+                    <li class="cs-arch__layer">
+                        <div class="cs-arch__head">
+                            <p class="cs-arch__label">Données locales</p>
+                        </div>
+                        <ul class="tags tags--small cs-arch__items">
+                            <li class="tag">SQLite</li>
+                            <li class="tag">Isolation des données par utilisateur</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+            <section class="cs-section cs-section--features" id="features" aria-labelledby="features-title" data-reveal>
+                <h2 class="cs-section__title" id="features-title">
+                    <span class="cs-section__num" aria-hidden="true">04</span>
+                    <span>Fonctionnalités clés</span>
+                </h2>
+
+                <ol class="cs-features">
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">01</span>
+                        <span class="cs-features__label">Gestion des médicaments</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">02</span>
+                        <span class="cs-features__label">Calendrier thérapeutique</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">03</span>
+                        <span class="cs-features__label">Rappels</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">04</span>
+                        <span class="cs-features__label">Gestion des stocks</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">05</span>
+                        <span class="cs-features__label">Statistiques d’observance</span>
+                    </li>
+                    <li class="cs-features__item">
+                        <span class="cs-features__num" aria-hidden="true">06</span>
+                        <span class="cs-features__label">Reconnaissance d’ordonnances</span>
+                    </li>
+                </ol>
+            </section>
+            <section class="cs-section cs-section--technologies" id="technologies" aria-labelledby="technologies-title" data-reveal>
+                <h2 class="cs-section__title" id="technologies-title">
+                    <span class="cs-section__num" aria-hidden="true">05</span>
+                    <span>Technologies</span>
+                </h2>
+
+                <ul class="tags cs-tech">
+                    <li class="tag">Flutter</li>
+                    <li class="tag">Dart</li>
+                    <li class="tag">SQLite</li>
+                    <li class="tag">Tesseract OCR</li>
+                    <li class="tag">fl_chart</li>
+                    <li class="tag">flutter_local_notifications</li>
+                </ul>
+            </section>
+            <section class="cs-section cs-section--results" id="results" aria-labelledby="results-title" data-reveal>
+                <h2 class="cs-section__title" id="results-title">
+                    <span class="cs-section__num" aria-hidden="true">06</span>
+                    <span>Résultats &amp; validation</span>
+                </h2>
+
+                <div class="cs-results">
+                    <p class="cs-label">Validation</p>
+                    <ul class="cs-results__list">
+                        <li>Dernière validation technique connue : 201 tests automatisés réussis, 3 ignorés.</li>
+                        <li>Compilation Web réussie.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Previous / next project ----------------------------------------- -->
+    <nav class="cs-pager container" aria-label="Projets sélectionnés">
+        <a class="cs-pager__link cs-pager__link--prev" href="/fr/work/freelink/">
+            <span class="cs-pager__label">
+                <svg class="icon icon--arrow-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+                <span>Projet précédent</span>
+                            </span>
+            <span class="cs-pager__title">FreeLink</span>
+            <span class="cs-pager__tagline">Plateforme intelligente de mise en relation freelance</span>
+        </a>
+        <a class="cs-pager__link cs-pager__link--next" href="/fr/work/enterprise-workforce-management/">
+            <span class="cs-pager__label">
+                                <span>Projet suivant</span>
+                <svg class="icon icon--arrow-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </span>
+            <span class="cs-pager__title">Application de gestion des effectifs d’entreprise</span>
+            <span class="cs-pager__tagline">Plateforme de gestion interne</span>
+        </a>
+    </nav>
+</article>
+    </main>
+    <footer class="site-footer">
+    <div class="site-footer__glow" aria-hidden="true"></div>
+    <div class="container">
+        <div class="site-footer__top">
+            <div class="site-footer__identity">
+                <a class="site-footer__brand" href="/fr/" aria-label="Soufia Gafsi Génie logiciel — retour à l’accueil">
+                    <svg class="monogram" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+    <circle class="monogram__ring" cx="24" cy="24" r="22.5" pathLength="1"/>
+    <g class="monogram__orbit">
+        <circle class="monogram__dot" cx="24" cy="1.5" r="1.6"/>
+    </g>
+    <text class="monogram__s" x="13.2" y="31">S</text>
+    <text class="monogram__g" x="23.4" y="31">G</text>
+    <line class="monogram__rule" x1="14" y1="36" x2="34" y2="36"/>
+</svg>
+                    <span class="site-footer__name" aria-hidden="true">
+                        <span>Soufia Gafsi</span>
+                        <span class="site-footer__role">Génie logiciel</span>
+                    </span>
+                </a>
+                <p class="site-footer__signature" lang="en">
+                    <span>I don’t just build software.</span>
+                    <span>I build <em>possibilities</em>.</span>
+                </p>
+                <a class="site-footer__cta" href="/fr/#contact">
+                    <span>Commençons la conversation</span>
+                    <svg class="icon icon--arrow-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                </a>
+            </div>
+
+            <nav class="site-footer__col" aria-label="Navigation de pied de page">
+                <p class="site-footer__heading" aria-hidden="true">Explorer</p>
+                <ul class="site-footer__links">
+                    <li><a href="/fr/#about"><span class="site-footer__num" aria-hidden="true">02</span>À propos</a></li>
+                    <li><a href="/fr/#skills"><span class="site-footer__num" aria-hidden="true">03</span>Compétences</a></li>
+                    <li><a href="/fr/#work"><span class="site-footer__num" aria-hidden="true">04</span>Projets</a></li>
+                    <li><a href="/fr/#journey"><span class="site-footer__num" aria-hidden="true">05</span>Parcours</a></li>
+                    <li><a href="/fr/#mindset"><span class="site-footer__num" aria-hidden="true">06</span>Méthode</a></li>
+                    <li><a href="/fr/#beyond"><span class="site-footer__num" aria-hidden="true">07</span>Au-delà du code</a></li>
+                    <li><a href="/fr/#international"><span class="site-footer__num" aria-hidden="true">08</span>Europe 2027</a></li>
+                    <li><a href="/fr/#contact"><span class="site-footer__num" aria-hidden="true">09</span>Contact</a></li>
+                    <li><a href="/fr/recruiter/"><span class="site-footer__num" aria-hidden="true">60s</span>Mode Recruteur 60 secondes</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-footer__col">
+                <p class="site-footer__heading">Contact</p>
+                <a class="site-footer__email" href="mailto:soufia.gafsi@esprit.tn">soufia.gafsi@esprit.tn</a>
+                <ul class="social" aria-label="Profils professionnels">
+    <li>
+        <a class="social__link" href="https://github.com/sophiegafsi" target="_blank" rel="me noopener">
+            <svg class="icon icon--github" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <span class="social__label">GitHub</span>
+            <span class="visually-hidden">(s’ouvre dans un nouvel onglet)</span>
+        </a>
+    </li>
+    <li>
+        <a class="social__link" href="https://linkedin.com/in/gafsi-soufia" target="_blank" rel="me noopener">
+            <svg class="icon icon--linkedin" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            <span class="social__label">LinkedIn</span>
+            <span class="visually-hidden">(s’ouvre dans un nouvel onglet)</span>
+        </a>
+    </li>
+</ul>
+                <ul class="lang-switch" aria-label="Choisir la langue">
+    <li>
+        <a class="lang-switch__link" href="/en/work/sahacare/" hreflang="en" lang="en" data-lang-link="en">
+            <span aria-hidden="true">EN</span>
+            <span class="visually-hidden">English</span>
+        </a>
+    </li>
+    <li>
+        <a class="lang-switch__link" href="/fr/work/sahacare/" hreflang="fr" lang="fr" data-lang-link="fr" aria-current="true">
+            <span aria-hidden="true">FR</span>
+            <span class="visually-hidden">Français</span>
+        </a>
+    </li>
+</ul>
+            </div>
+        </div>
+
+        <div class="site-footer__bottom">
+            <p class="site-footer__rights">© 2026 Soufia Gafsi</p>
+            <a class="site-footer__legal" href="/fr/legal/">Mentions légales &amp; confidentialité</a>
+            <p class="site-footer__tagline" lang="en">Designed with purpose. Built with passion.</p>
+            <a class="site-footer__top-link" href="#main">
+                <span>Retour en haut</span>
+                <span class="site-footer__top-icon"><svg class="icon icon--arrow-up" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+</span>
+            </a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
